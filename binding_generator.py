@@ -2383,6 +2383,8 @@ def get_encoded_arg(arg_name, type_name, type_meta):
         # `{name}` is a C++ wrapper, it contains a field which is the object's pointer Godot expects.
         # We have to check `nullptr` because when the caller sends `nullptr`, the wrapper itself will be null.
         name = f"({name} != nullptr ? &{name}->_owner : nullptr)"
+    elif is_native_ptr_like(arg_type):
+        name = name
     else:
         name = f"&{name}"
 
@@ -2678,6 +2680,8 @@ def is_engine_class(type_name):
     global engine_classes
     return type_name == "Object" or type_name in engine_classes
 
+def is_native_ptr_like(type_name):
+    return type_name.startswith(" *") and not type_name.startswith("**")
 
 def is_struct_type(type_name):
     # This is used to determine which keyword to use for forward declarations.
