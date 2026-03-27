@@ -2681,7 +2681,7 @@ def is_engine_class(type_name):
     return type_name == "Object" or type_name in engine_classes
 
 def is_native_ptr_like(type_name):
-    return type_name.startswith(" *") and not type_name.startswith("**")
+    return type_name.endswith(" *")
 
 def is_struct_type(type_name):
     # This is used to determine which keyword to use for forward declarations.
